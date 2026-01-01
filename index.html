@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+<style>
+body {
+    margin: 0;
+    padding: 0 0 60px 0;
+    background: #fafafa;
+    font-family: "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+/* Race Track */
+#raceTrack {
+    margin-top: 30px;
+    width: 100%;
+    height: 200px;
+    position: relative;
+}
+
+#carBlue, 
+#carRed {
+    position: absolute;
+    left: 0;
+}
+
+#carRed { top: 100px; }
+#carBlue { top: 20px; }
+
+/* Next Button */
+#nextButton {
+    display: none;
+    margin-top: 20px;
+    background: #d14b86;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+}
+
+/* Message Page */
+#messagePage {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Typing animation */
+.typing {
+    font-size: 26px;
+    margin-top: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #333;
+    width: 0;
+    animation: typing 3s steps(25) forwards, blink .9s infinite;
+}
+@keyframes typing { from { width: 0; } to { width: 180px; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    color: #ff6b81;
+    font-size: 22px;
+    animation: floatUp 4s infinite ease-in-out;
+    opacity: 0.7;
+    pointer-events: none;
+}
+@keyframes floatUp {
+    0% { transform: translateY(40px); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-200px); opacity: 0; }
+}
+
+.msg-box {
+    background: #ffffffcc;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    box-shadow: 0 0 20px #00000020;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left: 20%; animation-delay: 0s;">💗</div>
+<div class="heart" style="left: 50%; animation-delay: 1s;">💖</div>
+<div class="heart" style="left: 35%; animation-delay: 2s;">💕</div>
+
+<!-- =========================== -->
+<!--        GAME SECTION         -->
+<!-- =========================== -->
+
+<div id="gameSection" class="container text-center">
+
+<h3>Plz Place A Bet Of $1 ??</h3>
+
+<label><input type="radio" name="car" value="blue" class="betCar"> Blue Car</label>
+<label style="margin-left:15px"><input type="radio" name="car" value="red" class="betCar"> Red Car</label>
+
+<br><br>
+
+<img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193366/raceFlag_wkd1wc.png"
+     id="raceButton" style="width:60px; cursor:pointer" />
+
+<div id="raceTrack">
+    <img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193367/CarBlue_xyn4y7.png" id="carBlue" />
+    <img src="https://res.cloudinary.com/d3lrsu65ml/image/upload/v1480193367/CarRed_emeska.png" id="carRed"/>
+</div>
+
+<h3 id="result" hidden>Results:</h3>
+<h4 id="output"></h4>
+
+<button id="nextButton">Next →</button>
+
+</div>
+
+<!-- =========================== -->
+<!--       MESSAGE SECTION       -->
+<!-- =========================== -->
+
+<div id="messagePage">
+
+    <div class="typing">hey you…</div>
+
+    <div class="msg-box">
+        before stress kidnaps you again, listen.  
+        you don’t have to carry everything on your own shoulders —  
+        they’re already tired from holding up that brilliant head of yours. <br><br>
+
+        I know you’ve been through a lot lately,  
+        and these next few days feel like life signed you up  
+        for an exam you definitely did *not* apply for.  
+        but you're not alone.  
+        lean on me — I’m basically the emotional equivalent  
+        of a free recharge pack. unlimited support, zero expiry. <br><br>
+
+        and hey, if overthinking burned calories,  
+        you’d be unstoppable — olympic-level shredded. <br><br>
+
+        <em>and remember — even the stars only shine  
+        because they learned to stay bright in the dark.</em> <br><br>
+
+        you've survived every tough day so far.  
+        you'll survive this too —  
+        and you'll come out of it with that same stubborn strength  
+        that makes you… you.  
+    </div>
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+
+<script>
+// GAME LOGIC
+$("#raceButton").on("click", function () {
+    const bet = $("input[name='car']:checked").val();
+    if (!bet) { alert("Select a car first!"); return; }
+
+    $("#result").hide();
+    $("#output").text("");
+
+    let blueMove = Math.random() * 800 + 300;
+    let redMove  = Math.random() * 800 + 300;
+
+    $("#carBlue").animate({ left: blueMove }, 2000);
+    $("#carRed").animate({ left: redMove }, 2000, function () {
+        $("#result").show();
+
+        let winner = blueMove > redMove ? "blue" : "red";
+
+        if (bet === winner) {
+            $("#output").text("🎉 YOU WON!");
+        } else {
+            $("#output").text("😔 YOU LOST!");
+        }
+
+        $("#nextButton").fadeIn();
+    });
+});
+
+// NEXT BUTTON → SHOW MESSAGE
+$("#nextButton").on("click", function () {
+    $("#gameSection").fadeOut(400, function () {
+        $("#messagePage").fadeIn(500);
+        window.scrollTo(0, 0);
+    });
+});
+</script>
+
+</body>
+</html>
